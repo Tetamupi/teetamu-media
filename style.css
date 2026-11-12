@@ -493,4 +493,78 @@ a { color: inherit; text-decoration: none; }
   padding: 12px 20px;
   font-size: 12px;
   letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+/* マウスを乗せたときの動き */
+.interest-list li:hover {
+  background: #111111;
+  color: #ffffff;
+  transform: translateY(-3px) scale(1.1);
+}
+
+/* 趣味カード全体の配置 */
+.hobby-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* 趣味カードのデザイン */
+.hobby-card {
+  padding: 30px;
+  border: 1px solid #dededb;
+  background: #ffffff;
+  transition: 0.3s;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.hobby-card h3 {
+  font-size: 16px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.hobby-card p {
+  font-size: 13px;
+  color: #777777;
+  line-height: 1.8;
+}
+
+/* カードにマウスを乗せたとき */
+.hobby-card:hover {
+  background: #111111;
+  color: #ffffff;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.hobby-card:hover p {
+  color: #cccccc;
+}
+
+@media (max-width: 600px) {
+  .hobby-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 趣味カードの画像 */
+.hobby-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 20px;
+}
+
+/* クリックしたカード */
+.hobby-card.active {
+  background: #111111;
+  color: #ffffff;
+}
+
+.hobby-card.active p {
+  color: #cccccc;
 }

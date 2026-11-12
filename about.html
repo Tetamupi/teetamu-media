@@ -88,12 +88,33 @@
 
         <h2>MY HOBBIES</h2>
         
-        <ul class="interest-list">
-         <li>CYCLING & TRAVEL</li>
-         <li>MUSIC</li>
-         <li>WEB DESIGN</li>
-         <li>GAMING</li>
-        </ul>
+        <div class="hobby-grid">
+
+          <div class="hobby-card" onclick="toggleCard(this)">
+           <img src="images/cycling.jpg" alt="自転車旅の風景">
+           <h3>CYCLING</h3>
+           <p>自転車で遠くまで走ることが好きです！</p>
+           </div>
+
+          <div class="hobby-card" onclick = "toggleCard(this)">
+          <img src = "image/music.jpg" alt="音楽">
+          <h3>MUSIC</h3>
+          <p>音楽を聴くこと</p>
+          </div>
+
+          <div class="hobby-card" onclick="toggleCard(this)">
+          <img src="image/web.jpg" alt="Webサイト">
+          <h3>WEB DESIGN</h3>
+          <p>Webサイト制作</p>
+          </div>
+
+           <div class="hobby-card" onclick="toggleCard(this)">
+           <img src="image/game.jpg" alt="ゲーム"> 
+          <h3>GAMING</h3>
+          <p>ゲームを楽しむこと</p>
+          </div>
+
+        </div>
 
 
         <p>
@@ -129,6 +150,29 @@
     <p>KNOW EVERYTHING. MAKE SOMETHING.</p>
     <small>© 2026 TEETAM'S ANYTHING SHOP.</small>
   </footer>
+
+  <script>
+   function showMessage(type) {
+ if (type === "cycling") {
+    alert("自転車旅が好きです！");
+  }
+
+  else if (type === "music") {
+    alert("音楽を聴く時間が好きです！");
+  }
+
+  else if (type === "web") {
+    alert("Webサイト制作に挑戦中です！");
+  }
+
+  else if (type === "game") {
+    alert("ゲームが大好きです！");
+  }
+}
+function toggleCard(card) {
+  card.classList.toggle("active");
+}
+</script>
 
 </body>
 </html>
