@@ -601,4 +601,14 @@ a { color: inherit; text-decoration: none; }
   display: block;
   animation: fadeIn 0.4s ease;
 }
+/* カードが選択されていないとき */
+.hobby-grid:has(.hobby-card.active) .hobby-card:not(.active) {
+  opacity: 0.35;
+  transform: scale(0.97);
+}
 
+/* 選択されたカード */
+.hobby-card.active {
+  opacity: 1;
+  transform: scale(1.03);
+}

@@ -178,7 +178,22 @@
   }
 }
 function toggleCard(card) {
-  card.classList.toggle("active");
+
+  const cards = document.querySelectorAll(".hobby-card");
+
+  // クリックしたカードが選択済みか確認
+  const isActive = card.classList.contains("active");
+
+  // すべてのカードの選択を解除
+  cards.forEach(function(item) {
+    item.classList.remove("active");
+  });
+
+  // まだ選択されていなかった場合だけ選択する
+  if (!isActive) {
+    card.classList.add("active");
+  }
+
 }
 </script>
 
