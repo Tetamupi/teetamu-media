@@ -98,6 +98,9 @@
             <span class="hobby-tag">INTEREST</span>
           </div>
            <h3>CYCLING</h3>
+
+           
+
            <p class="hobby-description">
              自転車で遠くまで走ることが好きです。
            </p>
@@ -147,6 +150,7 @@
 
         </div>
 
+        <div id="hobby-result" class="hobby-result"></div>
 
         <p>
           僕は新しいことを知ったり、未知の分野に挑戦したりすることが好きです。
@@ -200,9 +204,11 @@
     alert("ゲームが大好きです！");
   }
 }
+
 function toggleCard(card) {
 
   const cards = document.querySelectorAll(".hobby-card");
+  const result = document.getElementById("hobby-result");
 
   // クリックしたカードが選択済みか確認
   const isActive = card.classList.contains("active");
@@ -212,12 +218,30 @@ function toggleCard(card) {
     item.classList.remove("active");
   });
 
-  // まだ選択されていなかった場合だけ選択する
+  // 選択状態によって処理を分ける
   if (!isActive) {
+
     card.classList.add("active");
+
+    // カードから名前と説明を取得
+    const name = card.querySelector("h3").textContent;
+    const description = card.querySelector(".hobby-description").textContent.trim();
+
+    // 画面に情報を表示
+    result.innerHTML = `
+      <h3>${name}</h3>
+      <p>${description}</p>
+    `;
+
+  } else {
+
+    // 選択解除されたら表示も消す
+    result.innerHTML = "";
+
   }
 
 }
+
 </script>
 
 </body>

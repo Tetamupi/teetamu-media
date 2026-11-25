@@ -518,6 +518,7 @@ a { color: inherit; text-decoration: none; }
   transition: 0.7s;
   border-radius: 12px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
 }
 
 .hobby-card h3 {
