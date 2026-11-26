@@ -205,12 +205,22 @@
   }
 }
 
+
+const hobbyDetails = {
+  "CYCLING": "自転車で知らない景色に出会うことが好きです。",
+  "MUSIC": "音楽から新しい刺激やインスピレーションをもらっています。",
+  "WEB DESIGN": "自分のアイデアをWebサイトという形にすることに挑戦中です。",
+  "GAMING": "ゲームを通して新しい世界や体験を楽しんでいます。"
+};
+
+
+
+
 function toggleCard(card) {
 
   const cards = document.querySelectorAll(".hobby-card");
   const result = document.getElementById("hobby-result");
 
-  // クリックしたカードが選択済みか確認
   const isActive = card.classList.contains("active");
 
   // すべてのカードの選択を解除
@@ -218,29 +228,38 @@ function toggleCard(card) {
     item.classList.remove("active");
   });
 
-  // 選択状態によって処理を分ける
   if (!isActive) {
 
     card.classList.add("active");
 
-    // カードから名前と説明を取得
+    // カードの情報を取得
     const name = card.querySelector("h3").textContent;
     const description = card.querySelector(".hobby-description").textContent.trim();
+    const extraMessage = hobbyDetails[name];
 
-    // 画面に情報を表示
+    // 選択結果を表示
     result.innerHTML = `
+      <span class="hobby-result-label">SELECTED INTEREST</span>
       <h3>${name}</h3>
       <p>${description}</p>
+      <p class="hobby-extra">${extraMessage}</p>
     `;
+
+    // 結果の場所までスクロール
+    result.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
 
   } else {
 
-    // 選択解除されたら表示も消す
+    // 選択解除
     result.innerHTML = "";
 
   }
-
 }
+
+
 
 </script>
 

@@ -644,3 +644,79 @@ a { color: inherit; text-decoration: none; }
   color: #999999;
   font-weight: 600;
 }
+
+
+/* 選択した趣味の表示エリア */
+.hobby-result {
+  margin-top: 35px;
+  padding: 25px 30px;
+  border-top: 1px solid #111111;
+  border-bottom: 1px solid #dededb;
+  animation: fadeIn 0.4s ease;
+}
+
+/* 趣味のタイトル */
+.hobby-result h3 {
+  font-size: 22px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+/* 趣味の説明 */
+.hobby-result p {
+  font-size: 14px;
+  color: #777777;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* 趣味ごとの追加メッセージ */
+.hobby-extra {
+  margin-top: 18px !important;
+  padding: 15px 18px;
+  background: #f5f5f3;
+  border-left: 3px solid #111111;
+  color: #555555;
+  font-size: 13px !important;
+  line-height: 1.9;
+}
+
+
+/* 追加メッセージの表示アニメーション */
+.hobby-extra {
+  animation: hobbySlideIn 0.5s ease both;
+}
+
+@keyframes hobbySlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 選択エリアのラベル */
+.hobby-result-label {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #999999;
+  margin-bottom: 15px;
+}
+
+/* スマホ表示の調整 */
+@media (max-width: 600px) {
+  .hobby-result {
+    padding: 22px 15px;
+  }
+
+  .hobby-result h3 {
+    font-size: 20px;
+  }
+}
