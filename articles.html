@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ALL JOURNAL | てーたむさんの なんでも屋</title>
+  <meta name="description" content="テクノロジー、ビジネス、成長など、てーたむさんの なんでも屋で公開している記事一覧です。">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="post-header">
+    <a href="index.html" class="brand">
+      <span class="brand-small">PERSONAL MEDIA</span>
+      <span class="brand-name">
+        てーたむさんの <span class="brand-highlight">なんでも屋</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="メインナビゲーション">
+      <a href="index.html#pickup">PICK UP</a>
+      <a href="index.html#category">CATEGORY</a>
+      <a href="about.html">ABOUT</a>
+      <a href="index.html#products">PRODUCTS</a>
+    </nav>
+
+    <a href="index.html" class="post-back">← TOP PAGE</a>
+  </header>
+
+  <main class="archive-page">
+
+    <!-- PAGE TITLE -->
+    <section class="archive-heading">
+      <p class="eyebrow dark-eyebrow">JOURNAL / ARCHIVE</p>
+      <h1>ALL JOURNAL<span>.</span></h1>
+      <p>学び、挑戦、思考。日々の経験から生まれた記事をまとめています。</p>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="archive-controls">
+      <div class="archive-search">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="archive-search"
+          placeholder="記事を検索..."
+          aria-label="記事を検索"
+        >
+      </div>
+
+      <!-- CATEGORY FILTER -->
+      <div class="archive-filters">
+        <button class="archive-filter active" data-filter="ALL">ALL</button>
+        <button class="archive-filter" data-filter="TECHNOLOGY">TECHNOLOGY</button>
+        <button class="archive-filter" data-filter="BUSINESS">BUSINESS</button>
+        <button class="archive-filter" data-filter="GROWTH">GROWTH</button>
+      </div>
+    </section>
+
+    <!-- ARTICLE LIST -->
+    <section class="archive-list" id="archive-list">
+
+      <a href="article.html" class="archive-card" data-category="TECHNOLOGY">
+        <div class="archive-card-top">
+          <span>01</span>
+          <span>TECHNOLOGY</span>
+        </div>
+        <h2>AI時代に、自分の可能性を広げる方法</h2>
+        <p>AIや新しい技術が広がる時代に、自分自身の可能性を広げていくための考え方。</p>
+        <div class="archive-card-bottom">
+          <span>公開中</span>
+          <span>READ ARTICLE ↗</span>
+        </div>
+      </a>
+
+      <a href="business.html" class="archive-card" data-category="BUSINESS">
+        <div class="archive-card-top">
+          <span>02</span>
+          <span>BUSINESS</span>
+        </div>
+        <h2>0円から個人ビジネスを始める考え方</h2>
+        <p>大きな資金や実績がなくても、最初の一歩を踏み出すための考え方。</p>
+        <div class="archive-card-bottom">
+          <span>公開中</span>
+          <span>READ ARTICLE ↗</span>
+        </div>
+      </a>
+
+      <a href="growth.html" class="archive-card" data-category="GROWTH">
+        <div class="archive-card-top">
+          <span>03</span>
+          <span>GROWTH</span>
+        </div>
+        <h2>自分の可能性を広げる小さな習慣</h2>
+        <p>毎日の小さな行動を積み重ね、自分を少しずつ変えていく方法。</p>
+        <div class="archive-card-bottom">
+          <span>公開中</span>
+          <span>READ ARTICLE ↗</span>
+        </div>
+      </a>
+
+    </section>
+
+    <p class="archive-empty" id="archive-empty">
+      該当する記事が見つかりませんでした。
+    </p>
+
+    <div class="archive-count">
+      <span id="archive-count">3</span> ARTICLES
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>KNOW EVERYTHING. MAKE SOMETHING.</p>
+    <span>© 2026 TEETAM'S ANYTHING SHOP.</span>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById("archive-search");
+    const filterButtons = document.querySelectorAll(".archive-filter");
+    const archiveCards = document.querySelectorAll(".archive-card");
+    const emptyMessage = document.getElementById("archive-empty");
+    const countDisplay = document.getElementById("archive-count");
+
+    let activeFilter = "ALL";
+
+    function updateArticles() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      archiveCards.forEach((card) => {
+        const text = card.textContent.toLowerCase();
+        const category = card.dataset.category;
+
+        const matchesKeyword = text.includes(keyword);
+        const matchesCategory =
+          activeFilter === "ALL" || category === activeFilter;
+
+        if (matchesKeyword && matchesCategory) {
+          card.style.display = "block";
+          visibleCount++;
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      emptyMessage.style.display =
+        visibleCount === 0 ? "block" : "none";
+
+      countDisplay.textContent = visibleCount;
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+
+        filterButtons.forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        updateArticles();
+      });
+    });
+
+    searchInput.addEventListener("input", updateArticles);
+  </script>
+
+</body>
+</html>
