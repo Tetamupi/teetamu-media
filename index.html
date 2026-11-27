@@ -12,7 +12,7 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#" aria-label="てーたむさんのなんでも屋　トップページ">
+    <a class="brand" href="index.html" aria-label="てーたむさんのなんでも屋　トップページ">
       <span class="brand-small">PERSONAL MEDIA</span>
       <span class="brand-name">てーたむさんの <span class="brand-highlight">なんでも屋</span></span>
     </a>
@@ -83,7 +83,20 @@
         <div><p class="eyebrow dark-eyebrow">03 / LATEST JOURNAL</p><h2>新着記事<span>.</span></h2></div>
         <a class="text-link" href="#">記事一覧へ ↗</a>
       </div>
-      <div class="article-list">
+
+
+  <!-- 記事検索 -->
+  <div class="article-search">
+     <span class="search-icon">⌕</span>
+    <input
+      type="search"
+      id="article-search"
+      placeholder="記事のタイトルやキーワードで検索..."
+      aria-label="記事を検索"
+    >
+  </div>
+
+   <div class="article-list">
         
 <a class="article-row" href="article.html" data-category="TECHNOLOGY">
   <span class="article-no">01</span>
@@ -110,6 +123,10 @@
 </a>
 
       </div>
+      <p id="search-empty" class="search-empty">
+       該当する記事が見つかりませんでした。
+      </p>
+
       <button class="show-all-articles" type="button">
       すべての記事を表示する
       </button>
@@ -174,37 +191,72 @@
   </script>
   
 <script>
-  const categoryCards = document.querySelectorAll(".category-card");
-  const articleRows = document.querySelectorAll(".article-row");
+  
+const categoryCards = document.querySelectorAll(".category-card");
+const articleRows = document.querySelectorAll(".article-row");
+const searchInput = document.getElementById("article-search");
+const showAllButton = document.querySelector(".show-all-articles");
 
-  categoryCards.forEach((card) => {
-    card.addEventListener("click", (event) => {
-      event.preventDefault();
+let activeCategory = "ALL";
 
-      const category = card.querySelector("h3").textContent.trim();
+// 検索とカテゴリーを組み合わせて記事を表示
+function filterArticles() {
+  const keyword = searchInput.value.trim().toLowerCase();
+  let visibleCount = 0;
 
-      articleRows.forEach((article) => {
-        const articleCategory = article.dataset.category;
+  articleRows.forEach((article) => {
+    const title = article.querySelector(".article-title")
+      .textContent.toLowerCase();
 
-        if (articleCategory === category) {
-          article.style.display = "flex";
-        } else {
-          article.style.display = "none";
-        }
-      });
+    const category = article.dataset.category.toLowerCase();
 
-      document.querySelector("#articles").scrollIntoView({
-        behavior: "smooth"
-      });
+    const matchesKeyword =
+      title.includes(keyword) || category.includes(keyword);
+
+    const matchesCategory =
+      activeCategory === "ALL" ||
+      article.dataset.category === activeCategory;
+
+    if (matchesKeyword && matchesCategory) {
+      article.style.display = "grid";
+      visibleCount++;
+    } else {
+      article.style.display = "none";
+    }
+  });
+
+  const emptyMessage = document.getElementById("search-empty");
+
+  emptyMessage.style.display =
+    visibleCount === 0 ? "block" : "none";
+}
+
+// カテゴリー選択
+categoryCards.forEach((card) => {
+  card.addEventListener("click", (event) => {
+    event.preventDefault();
+
+    activeCategory = card.querySelector("h3")
+      .textContent.trim();
+
+    filterArticles();
+
+    document.querySelector("#articles").scrollIntoView({
+      behavior: "smooth"
     });
   });
-  const showAllButton = document.querySelector(".show-all-articles");
-
-showAllButton.addEventListener("click", () => {
-  articleRows.forEach((article) => {
-    article.style.display = "flex";
-  });
 });
+
+// キーワード検索
+searchInput.addEventListener("input", filterArticles);
+
+// すべての記事を表示
+showAllButton.addEventListener("click", () => {
+  activeCategory = "ALL";
+  searchInput.value = "";
+  filterArticles();
+});
+
 </script>
 </body>
 
